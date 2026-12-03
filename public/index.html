@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242336">
+  <title>Moth Signal — The midnight timing club</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Moth Signal home"><span class="brand-mark" aria-hidden="true">✳</span> AFTER HOURS ARCADE</a>
+      <span class="edition">NO. 01 <span aria-hidden="true">/</span> THE NIGHT SHIFT</span>
+    </header>
+
+    <main>
+      <section class="introduction" aria-labelledby="title">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> A SMALL GAME FOR A BIG ROOM</div>
+          <h1 id="title">MOTH SIGNAL<span class="title-star" aria-hidden="true">✳</span></h1>
+          <p>Ten little wings. One guiding light. Make every landing count.</p>
+        </div>
+        <div class="round-stamp"><strong>22</strong><span>SECONDS<br>AFTER DARK</span></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="game-panel" aria-label="Moth Signal game">
+          <div class="instrument-bar">
+            <div><span class="instrument-label">YOUR SIGNAL</span><strong id="score">00000</strong></div>
+            <div class="flight-stat"><span class="instrument-label">FLIGHT</span><strong><span id="flight">00</span><span class="stat-total"> / 10</span></strong></div>
+            <div><span class="instrument-label">TIME LEFT</span><strong id="time">22.0<span class="stat-total">s</span></strong></div>
+          </div>
+
+          <div class="scene" id="scene">
+            <canvas id="sky" width="900" height="480" aria-label="A moth crosses the night sky toward the lantern beam. Use the send signal button when it reaches the center."></canvas>
+            <div class="scene-corner"><span class="small-cross">+</span> LANTERN STATION 07</div>
+            <div class="intro-overlay" id="intro">
+              <span class="scene-kicker">THE MIDNIGHT TIMING CLUB</span>
+              <h2>A little light.<br>A perfect landing.</h2>
+              <p>Send a signal as the moth crosses<br>the lantern’s central beam.</p>
+              <button class="primary" id="start" type="button">Start the night <span aria-hidden="true">↗</span></button>
+              <span class="intro-note">10 flights · 1 signal per flight · 22 seconds</span>
+            </div>
+            <div class="play-message" id="play-message" hidden>
+              <span id="feedback">Meet me in the middle.</span>
+              <span class="feedback-detail" id="feedback-detail">Signal when the moth reaches the beam</span>
+            </div>
+            <div class="end-overlay" id="end" hidden>
+              <span class="scene-kicker">THE NIGHT IS COMPLETE</span>
+              <h2>Lights out.<br>Nicely flown.</h2>
+              <div class="final-line"><strong id="final-score">0</strong><span> / 10,000 points</span></div>
+              <p id="tip"></p>
+              <button class="primary" id="restart" type="button">Fly again <span aria-hidden="true">↻</span></button>
+            </div>
+            <div class="scene-footer"><span id="scene-status">WAITING FOR NIGHTFALL</span><span aria-hidden="true">☾ &nbsp; 23:07</span></div>
+          </div>
+
+          <div class="controls">
+            <div class="control-description"><kbd>SPACE</kbd><span>or tap to send your signal</span></div>
+            <button class="signal-button" id="signal" type="button" disabled>Send signal <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="flight-dots" id="flight-dots" aria-label="Ten flights"></div>
+        </section>
+
+        <aside class="leaderboard" aria-labelledby="leaderboard-title">
+          <div class="board-heading"><span class="eyebrow">THE BRIGHTEST OF THE NIGHT</span><span class="board-star" aria-hidden="true">✳</span></div>
+          <h2 id="leaderboard-title">Night lights<span>.</span></h2>
+          <p class="board-description">One room. A little friendly competition.</p>
+          <div class="board-columns"><span>RANK / PILOT</span><span>POINTS</span></div>
+          <div id="leaderboard-status" class="board-status" role="status">Looking for night lights…</div>
+          <ol class="scores" id="scores" aria-label="Top ten scores"></ol>
+          <button class="refresh" id="refresh" type="button">Refresh leaderboard <span aria-hidden="true">↻</span></button>
+          <div class="submission">
+            <span class="eyebrow">LEAVE A LITTLE LIGHT</span>
+            <p id="submit-instruction">Finish a round to put your name in the night sky.</p>
+            <form id="score-form" hidden novalidate>
+              <label for="pilot-name">Pilot name <span>(20 characters max)</span></label>
+              <div class="name-row"><input id="pilot-name" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="Your night name"><button id="submit-score" type="submit" aria-label="Submit score"><span class="arrow" aria-hidden="true"></span></button></div>
+              <p class="submit-score-label">Your flight: <strong id="submission-score">0</strong> points</p>
+            </form>
+            <p id="submit-status" class="submit-status" role="status"></p>
+          </div>
+          <div class="board-footnote"><span aria-hidden="true">✦</span> Shared leaderboard · Top 10 pilots</div>
+        </aside>
+      </div>
+
+      <section class="field-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">A FIELD GUIDE<br><span>TO FINDING THE LIGHT</span></h2>
+        <div><span class="guide-number">01</span><p><strong>Watch the wings.</strong>A moth crosses the sky on every flight.</p></div>
+        <div><span class="guide-number">02</span><p><strong>Find your moment.</strong>Press Space or tap Send signal in the beam.</p></div>
+        <div><span class="guide-number">03</span><p><strong>Light up the board.</strong>Closer to the center = more points. Up to 1,000 per moth.</p></div>
+      </section>
+    </main>
+    <footer class="page-footer"><span>MADE FOR THE NIGHT OWLS.</span><span>GOOD TIMING IS A KIND OF MAGIC. <span aria-hidden="true">✦</span></span></footer>
+    <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
